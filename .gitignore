@@ -1,0 +1,21 @@
+
+# Python virtual environments
+.venv/
+.venv-*/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Runtime data
+state/
+*.log
+
+# Generated previews and test output
+aircraft_preview.png
+
+# Temporary files
+.lgd-*
+.DS_Store
+*.backup
