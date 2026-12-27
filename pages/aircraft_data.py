@@ -1,4 +1,4 @@
-"""Retrieve aircraft positions and flight routes."""
+"""Check whether an aircraft is inside the aircraft filtering area."""
 
 import logging
 from urllib.parse import quote
@@ -13,8 +13,13 @@ LAT = 43.91
 LON = 12.91
 RADIUS_NM = 100
 
-# Bounding box: south, west, north, east
-BBOX = (43.50, 12.30, 44.09, 14.08)
+# Approximate map extent, using a 512-pixel world scale
+# Centre: 43.91, 12.91; zoom: 8
+BBOX = (43.43321, 11.81137, 44.38300, 14.00863)
+
+# Aircraft filtering area
+AIRCRAFT_BBOX = (43.50, 12.30, 44.09, 14.08)
+
 
 AIRCRAFT_URL = (
     f"https://api.adsb.lol/v2/point/"
@@ -47,7 +52,7 @@ def get_aircraft():
 def inside_bbox(aircraft):
     """Check whether an aircraft is inside our map boundaries."""
 
-    south, west, north, east = BBOX
+    south, west, north, east = AIRCRAFT_BBOX
 
     lat = aircraft.get("lat")
     lon = aircraft.get("lon")
