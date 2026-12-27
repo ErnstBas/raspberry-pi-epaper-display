@@ -17,22 +17,38 @@ class PageScheduler:
         self.last_refresh = {}
 
     def next_page(self):
-        """Select the next page in the registry."""
-        self.current_index = (self.current_index + 1) % len(self.pages)
+        """Select the next available page in the registry."""
+        for _ in range(len(self.pages)):
+            self.current_index = (
+                self.current_index + 1
+            ) % len(self.pages)
 
-        page = self.pages[self.current_index]
-        self.page_started_at = time.monotonic()
+            page = self.pages[self.current_index]
+            is_available = page.get("is_available", lambda: True)
 
-        logger.info("Selected page: %s", page["name"])
+            if is_available():
+                self.page_started_at = time.monotonic()
+                logger.info("Selected page: %s", page["name"])
+                return page
 
-        return page
+            logger.debug("Skipping unavailable page: %s", page["name"])
+
+        raise RuntimeError("No pages are currently available.")
 
     def should_switch_page(self):
-        """Check whether the current page's display duration has elapsed."""
+        """Check whether the current page should be replaced."""
         if self.current_index < 0:
             return True
 
         page = self.pages[self.current_index]
+
+        # Immediately leave a page that is no longer available.
+        is_available = page.get("is_available", lambda: True)
+
+        if not is_available():
+            logger.info("Current page is no longer available: %s", page["name"])
+            return True
+
         elapsed = time.monotonic() - self.page_started_at
 
         return elapsed >= page["display_duration"]

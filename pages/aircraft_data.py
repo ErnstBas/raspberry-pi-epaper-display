@@ -18,7 +18,8 @@ RADIUS_NM = 100
 BBOX = (43.43321, 11.81137, 44.38300, 14.00863)
 
 # Aircraft filtering area
-AIRCRAFT_BBOX = (43.50, 12.30, 44.09, 14.08)
+# Only display aircraft within the visible map area
+AIRCRAFT_BBOX = BBOX
 
 
 AIRCRAFT_URL = (
