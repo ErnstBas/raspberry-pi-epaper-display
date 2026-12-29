@@ -119,7 +119,7 @@ def render():
                 (x + 12, y),
                 route[:42],
                 font=text_font,
-                fill=DARK_GREY,
+                fill=BLACK,
             )
 
             draw.text(

@@ -128,7 +128,7 @@ def render():
             if index < len(stories) - 1:
                 draw.line(
                     (25, y, WIDTH - 25, y),
-                    fill=LIGHT_GREY,
+                    fill=BLACK,
                     width=1,
                 )
                 y += 12

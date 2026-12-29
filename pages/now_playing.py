@@ -81,8 +81,18 @@ def render():
         y += 48
 
     if artist:
-        draw.text((25, y), artist, font=artist_font, fill=BLACK)
-        y += 55
+        artist_lines = artist.splitlines()
+        max_artists = 3
+
+        if len(artist_lines) > max_artists:
+            artist_lines = artist_lines[:max_artists]
+            artist_lines[-1] += " ..."
+
+        for line in artist_lines:
+            draw.text((25, y), line, font=artist_font, fill=BLACK)
+            y += 35
+
+        y += 10
 
     if title:
         lines = wrap_text(draw, title, track_font, 740)
@@ -92,15 +102,15 @@ def render():
 
     if album:
         y += 15
-        draw.text((25, y), f"Album: {album}", font=detail_font, fill=DARK_GREY)
+        draw.text((25, y), f"Album: {album}", font=detail_font, fill=BLACK)
         y += 32
 
     if composer:
-        draw.text((25, y), f"Composer: {composer}", font=detail_font, fill=DARK_GREY)
+        draw.text((25, y), f"Composer: {composer}", font=detail_font, fill=BLACK)
         y += 32
 
     if show:
-        draw.text((25, y), f"Programme: {show}", font=detail_font, fill=DARK_GREY)
+        draw.text((25, y), f"Programme: {show}", font=detail_font, fill=BLACK)
 
     # Footer
     draw.rectangle((0, 445, WIDTH, HEIGHT), fill=GREY)
